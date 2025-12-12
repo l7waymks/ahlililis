@@ -482,18 +482,6 @@ function updateProgressIndicator(page) {
     // مؤشر التقدم سيخفي نفسه تلقائياً في صفحات معينة بفضل CSS
     showProgressIndicator(currentStep);
 }
-
-// دالة لعرض مؤشر التقدم
-function showProgressIndicator(stepNumber) {
-    let progressHTML = `
-        <div class="progress-steps">
-            <span class="step ${stepNumber >= 1 ? 'active' : ''}">1</span>
-            <span class="step-line ${stepNumber >= 2 ? 'active' : ''}"></span>
-            <span class="step ${stepNumber >= 2 ? 'active' : ''}">2</span>
-            <span class="step-line ${stepNumber >= 3 ? 'active' : ''}"></span>
-            <span class="step ${stepNumber >= 3 ? 'active' : ''}">3</span>
-        </div>
-    `;
     
     const existingProgress = document.querySelector('.progress-indicator');
     if (existingProgress) {
@@ -505,7 +493,7 @@ function showProgressIndicator(stepNumber) {
         progress.innerHTML = progressHTML;
         document.body.appendChild(progress);
     }
-}
+
 
 // دالة لإخفاء مؤشر التقدم
 function hideProgressIndicator() {
